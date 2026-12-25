@@ -109,6 +109,10 @@ dialog{padding:18px 16px}dialog h2{font-size:26px}#tracklist ul{grid-template-co
 #top{top:calc(var(--g) + var(--st));left:calc(var(--g) + var(--sl));right:calc(var(--g) + var(--sr))}#layers{top:calc(var(--g) + var(--st) + 54px);right:calc(var(--g) + var(--sr))}#toast{top:calc(70px + var(--st))}#play{right:calc(var(--g) + var(--sr))}#state{left:calc(var(--g) + var(--sl))}
 #tray,#dice{padding-left:calc(var(--g) + var(--sl));padding-right:calc(var(--g) + var(--sr))}#kit{overscroll-behavior:contain}.board nav,.board h1,.board footer{translate:var(--sl) 0}dialog{max-height:calc(100dvh - 24px - var(--st) - var(--sb));overscroll-behavior:contain}
 @media(max-width:760px){.board{padding-bottom:calc(14px + var(--sb))}}
+.b[aria-pressed=true]:hover:enabled{background:#d6e85a}
+/* Vollbild: nur die Bahn und die Knöpfe zum Losrollen und Zurückgehen */
+.duo{display:flex;flex-direction:column;gap:4px}
+#app[data-voll] :is(#top,#layers,#state,#sel,#tray,#dice){display:none}#app[data-voll] #play{bottom:calc(var(--g) + var(--sb))}#app[data-voll] #toast{top:calc(var(--g) + var(--st))}
 @media print{html,body{height:auto;overflow:visible;background:#fff}#app,#tracks,#stock,.bar,#toast{display:none!important}dialog::backdrop{display:none}#guide{position:static;display:block;width:auto;max-width:none;max-height:none;overflow:visible;padding:0;margin:0;border-radius:0;background:#fff;box-shadow:none}#guide .page{zoom:1;margin:0}}
 </style>
 <style id="sheetcss">
@@ -130,7 +134,7 @@ dialog{padding:18px 16px}dialog h2{font-size:26px}#tracklist ul{grid-template-co
 <div id="top"><button class="b sq" data-act="home" aria-label="Hauptmenü" title="Hauptmenü" data-i="hex"></button><input id="name" aria-label="Name der Bahn" maxlength="60" autocomplete="off" spellcheck="false"><button class="b" data-act="save" title="Speichern" data-i="save"><span class="lbl">Speichern</span></button><span class="sp"></span><button class="b sq" id="undo" data-act="undo" aria-label="Zurück" title="Zurück" data-i="undo"></button><button class="b sq" id="redo" data-act="redo" aria-label="Wieder vor" title="Wieder vor" data-i="redo"></button><button class="b" id="topbtn" data-act="top" aria-label="Ansicht wechseln" data-i="eye"><span class="lbl">Von oben</span></button><button class="b" data-act="guide" aria-label="Bauanleitung" data-i="book"><span class="lbl">Bauanleitung</span></button></div>
 <div id="layers"></div>
 <div id="sel" hidden><div id="selinfo"></div><button data-act="drehen" data-i="turn"><span>Drehen</span></button><button data-act="hoch" data-i="up"><span>Höher</span></button><button data-act="runter" data-i="down"><span>Tiefer</span></button><button data-act="weg" data-i="bin"><span>Löschen</span></button></div>
-<div id="play"><button class="b sq" id="ride" data-act="ride" aria-pressed="false" aria-label="Mit der Kugel mitfahren" title="Mit der Kugel mitfahren" data-i="cam"></button><button id="go" data-act="go"><i></i><span>Kugel los</span></button></div>
+<div id="play"><div class="duo"><button class="b sq" id="voll" data-act="voll" aria-pressed="false" aria-label="Vollbild" title="Vollbild"></button><button class="b sq" id="ride" data-act="ride" aria-pressed="false" aria-label="Mit der Kugel mitfahren" title="Mit der Kugel mitfahren" data-i="cam"></button></div><button id="go" data-act="go"><i></i><span>Kugel los</span></button></div>
 <div id="state" role="status"></div>
 <section id="menu" aria-label="Hauptmenü"><div class="board">
 <h1 style="margin:0"><svg class="word" viewBox="-6 -6 336 54" role="img" aria-label="Murmelwerk"><g id="word"></g></svg></h1>
@@ -750,7 +754,7 @@ try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); saved = s.saved
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ saved, stock, people, photos, T, free, ton, dice })); return true; } catch { return false; } };
 
 // ---------- Zeichen für Knöpfe ----------
-const ICON = { hex: '<path d="M7 4h10l5 8-5 8H7l-5-8z"/><path d="M8 10h8M8 14h8"/>', save: '<path d="M5 4h11l4 4v12H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>', undo: '<path d="M8 5 3 10l5 5"/><path d="M4 10h10a6 6 0 0 1 0 12h-3"/>', redo: '<path d="m16 5 5 5-5 5"/><path d="M20 10H10a6 6 0 0 0 0 12h3"/>', eye: '<path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/>', book: '<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>', turn: '<path d="M20 12a8 8 0 1 1-3-6.200"/><path d="M20 3v5h-5"/>', up: '<path d="M12 20V5M6 11l6-6 6 6"/>', down: '<path d="M12 4v15M6 13l6 6 6-6"/>', bin: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', cam: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/>', dice: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/>', ton: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>', aus: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>', ok: '<path d="m4 13 5 5L20 6"/>', warn: '<path d="M12 4 2.500 20h19zM12 10v5M12 17.500v.1"/>', wahl: '<path d="M6 3l13 9-6 1 3 6-3 1.500-3-6-4 4z"/>' };
+const ICON = { voll: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', zu: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>', hex: '<path d="M7 4h10l5 8-5 8H7l-5-8z"/><path d="M8 10h8M8 14h8"/>', save: '<path d="M5 4h11l4 4v12H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>', undo: '<path d="M8 5 3 10l5 5"/><path d="M4 10h10a6 6 0 0 1 0 12h-3"/>', redo: '<path d="m16 5 5 5-5 5"/><path d="M20 10H10a6 6 0 0 0 0 12h3"/>', eye: '<path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/>', book: '<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>', turn: '<path d="M20 12a8 8 0 1 1-3-6.200"/><path d="M20 3v5h-5"/>', up: '<path d="M12 20V5M6 11l6-6 6 6"/>', down: '<path d="M12 4v15M6 13l6 6 6-6"/>', bin: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', cam: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/>', dice: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/>', ton: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>', aus: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>', ok: '<path d="m4 13 5 5L20 6"/>', warn: '<path d="M12 4 2.500 20h19zM12 10v5M12 17.500v.1"/>', wahl: '<path d="M6 3l13 9-6 1 3 6-3 1.500-3-6-4 4z"/>' };
 const svg = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 for (const b of document.querySelectorAll('[data-i]')) b.insertAdjacentHTML('afterbegin', svg(b.dataset.i));
 // Schriftzug aus Schienen: jeder Buchstabe eine Rinne, Schrägen im 60-Grad-Raster
@@ -994,7 +998,7 @@ function frameAll(c, k, T, room = [0.95, 0.93]) {
 }
 function fit(top) { if (top !== undefined) { cam.ph = top ? 0.02 : 1.02; cam.th = top ? 0 : 0.55; } const wide = view === 'menu' && innerWidth > 760, low = view === 'menu' && !wide; shiftX = wide ? 0.2 : 0; frameAll(camera, cam, T, view === 'menu' ? wide ? [0.62, 0.8] : [0.94, 0.5] : [0.97, 0.86]); if (low) { cam.x += Math.sin(cam.th) * cam.r * 0.3; cam.z += Math.cos(cam.th) * cam.r * 0.3; } $('topbtn').querySelector('span').textContent = cam.ph < 0.1 ? 'Schräg' : 'Von oben'; paint(); }
 function light(e) { const s = Math.max(e.w, e.d) * 0.72; lit.x = e.x; lit.z = e.z; for (const l of [sun, sky]) { l.target.position.set(e.x, 0, e.z); const c = l.shadow.camera; c.left = c.bottom = -s; c.right = c.top = s; c.near = 2; c.far = 190; c.updateProjectionMatrix(); } }
-function resize() { const b = $('stage').getBoundingClientRect(); if (!b.width) return; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(b.width, b.height, false); camera.aspect = b.width / b.height; camera.updateProjectionMatrix(); fit(); }
+function resize() { const b = $('stage').getBoundingClientRect(); if (!b.width) return; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(b.width, b.height, false); camera.aspect = b.width / b.height; camera.updateProjectionMatrix(); if (home) Object.assign(cam, home); fit(); if (home) home = { ...cam }; }
 let last = 0, again = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(t) {
   requestAnimationFrame(frame); const raw = t - last, dt = Math.min(0.05, raw / 1000); last = t; if (balls.length) stepBalls(dt); else if (view === 'menu' && !document.hidden && !document.querySelector('dialog[open]') && t > again && !calm) run(true); if (view === 'menu' && !calm && !document.querySelector('dialog[open]')) { cam.th += dt * 0.035; paint(); }
@@ -1103,7 +1107,7 @@ canvas.addEventListener('pointermove', e => {
   else { const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch) cam.r = Math.min(260, Math.max(18, cam.r * pinch / d)); pinch = d; pan(dx / 2, dy / 2); }
   paint();
 });
-const up = e => { const p = ptr.get(e.pointerId); ptr.delete(e.pointerId); pinch = 0; if (p && e.type === 'pointerup' && moved < 6 && p.b === 0) tap(pick(e)); };
+const up = e => { const p = ptr.get(e.pointerId); ptr.delete(e.pointerId); pinch = 0; if (p && e.type === 'pointerup' && moved < 6 && p.b === 0 && !voll) tap(pick(e)); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => { e.preventDefault(); cam.r = Math.min(260, Math.max(18, cam.r * Math.exp(e.deltaY * 0.001))); paint(); }, { passive: false });
 function hover(h) { if (hoverRing) marks.remove(hoverRing); hoverRing = null; if (h && h.q !== undefined) { const it = index(T).items.filter(e => e.k === h.key), y = (it.length ? it[it.length - 1].top : index(T).base[h.L]) * UNIT + 0.1; hoverRing = ring(h.q, h.r, y, '#ffffff', 0.12); $('feld').textContent = 'Feld ' + label(h); } else $('feld').textContent = ''; paint(); }
@@ -1247,6 +1251,13 @@ $('cropview').addEventListener('pointerdown', e => { e.target.setPointerCapture(
 $('cropview').addEventListener('pointermove', e => { if (!crop?.at || !e.buttons) return; const f = e.target.width / e.target.clientWidth; crop.dx += (e.clientX - crop.at[0]) * f; crop.dy += (e.clientY - crop.at[1]) * f; crop.at = [e.clientX, e.clientY]; drawCrop(); });
 async function takePhoto() { drawCrop(true); const k = crop.k; photos[k] = $('cropview').toDataURL('image/jpeg', 0.85); $('stocknote').textContent = save() ? '' : 'Das Foto gilt nur, bis du die Seite schließt: Der Speicher dieses Browsers ist voll oder gesperrt.'; await usePhoto(k); $('crop').close(); refresh(); openStock(); }
 const back = (a, b) => { if (!a.length) return; b.push(JSON.stringify(T)); T = JSON.parse(a.pop()); const p = T.plates.join(); stopBalls(); refresh(); if (p !== $('stage').dataset.p) fit(); };
+let voll = false;
+function full(on) {
+  voll = on; $('app').toggleAttribute('data-voll', on); $('voll').innerHTML = svg(on ? 'zu' : 'voll'); $('voll').title = on ? 'Vollbild beenden' : 'Vollbild'; $('voll').setAttribute('aria-label', $('voll').title); $('voll').setAttribute('aria-pressed', String(on));
+  if (on) { sel = from = null; refresh(); document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+// Zurück-Geste oder Esc beendet das Vollbild des Geräts, dann kommen auch die Leisten wieder
+document.addEventListener('fullscreenchange', () => { if (voll && !document.fullscreenElement) full(false); });
 const acts = {
   undo: () => back(undo, redo), redo: () => back(redo, undo), go: () => balls.length ? stopBalls() : run(), guide: openGuide, print: printGuide,
   drehen: () => sel && change(() => { const t = tileItem(T, sel); t.r = m6(t.r + 1); }), hoch: () => sel && change(() => setHeight(sel, 1)), runter: () => sel && change(() => setHeight(sel, -1)), weg: () => sel && change(() => { removeTile(T, sel); }),
@@ -1257,6 +1268,7 @@ const acts = {
   neu: () => { load({ ...emptyTrack(), plates: free || T.plates[0] * T.plates[1] <= stock.platte ? [...T.plates] : stock.platte > 3 ? [2, 2] : [1, 1] }); go('build'); tab = 1; tool = 'start'; refresh(); say('Leere Platte. Mit dem Pfeil zurück kommt die alte Bahn wieder.'); },
   save: () => { const n = T.name.trim() || 'Meine Bahn'; saved[n] = clone(T); say(save() ? `„${n}“ ist in diesem Browser gespeichert.` : 'Speichern geht in diesem Browser gerade nicht.'); if ($('tracks').open) openTracks(); },
   foto: takePhoto,
+  voll: () => full(!voll),
   starter: () => { stock = { ...STARTER }; openStock(); refresh(); },
 };
 document.addEventListener('click', e => {
@@ -1271,7 +1283,7 @@ $('name').addEventListener('input', e => { T.name = e.target.value.slice(0, 60);
 $('plates').addEventListener('change', e => { change(() => { T.plates = e.target.value.split('x').map(Number); }); fit(); });
 $('stocklist').addEventListener('input', e => { const k = e.target.dataset.stock; if (k) setStock(k, +e.target.value); });
 for (const k of ['fuer', 'von']) $(k).addEventListener('change', e => { people[k] = e.target.value.slice(0, 40); save(); sheets(); });
-addEventListener('keydown', e => { if (/INPUT|SELECT/.test(e.target.tagName) || document.querySelector('dialog[open]')) return; if (view === 'menu') { const m = [...document.querySelectorAll('.mi')], i = m.findIndex(x => x.classList.contains('on')); if (e.key === 'ArrowDown') m[(i + 1) % m.length].focus(); if (e.key === 'ArrowUp') m[(i + m.length - 1) % m.length].focus(); return; } const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey; if (c && k === 'z') { e.preventDefault(); acts[e.shiftKey ? 'redo' : 'undo'](); } else if (c && k === 'y') { e.preventDefault(); acts.redo(); } else if (c) return; else if (k === 'r') acts.drehen(); else if (k === 'delete' || k === 'backspace') acts.weg(); else if (k === '+') acts.hoch(); else if (k === '-') acts.runter(); else if (k === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); acts.go(); } else if (k === 'escape') { if (view === 'dice' || (tool === 'wahl' && !sel)) go('menu'); else { tool = 'wahl'; sel = from = null; refresh(); } } });
+addEventListener('keydown', e => { if (/INPUT|SELECT/.test(e.target.tagName) || document.querySelector('dialog[open]')) return; if (view === 'menu') { const m = [...document.querySelectorAll('.mi')], i = m.findIndex(x => x.classList.contains('on')); if (e.key === 'ArrowDown') m[(i + 1) % m.length].focus(); if (e.key === 'ArrowUp') m[(i + m.length - 1) % m.length].focus(); return; } const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey; if (c && k === 'z') { e.preventDefault(); acts[e.shiftKey ? 'redo' : 'undo'](); } else if (c && k === 'y') { e.preventDefault(); acts.redo(); } else if (c) return; else if (k === 'r') acts.drehen(); else if (k === 'delete' || k === 'backspace') acts.weg(); else if (k === '+') acts.hoch(); else if (k === '-') acts.runter(); else if (k === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); acts.go(); } else if (k === 'escape' && voll) full(false); else if (k === 'escape') { if (view === 'dice' || (tool === 'wahl' && !sel)) go('menu'); else { tool = 'wahl'; sel = from = null; refresh(); } } });
 const seen = new ResizeObserver(resize); seen.observe($('stage'));
 // ---------- Vorschaubilder: jedes Teil einmal als echtes 3D-Modell fotografiert ----------
 function makeThumbs() {
@@ -1292,7 +1304,7 @@ function makeThumbs() {
   }
   r.dispose(); r.forceContextLoss();
 }
-makeThumbs(); showTon();
+makeThumbs(); showTon(); $('voll').innerHTML = svg('voll');
 refresh(); go('menu'); requestAnimationFrame(frame);
 Promise.all(Object.keys(photos).map(usePhoto)).then(refresh);
 self.murmelwerk = { runs: () => runAll(T), cam, paint, get acc() { return acc; }, get T() { return T; }, tap, load, go, act: a => acts[a](), get balls() { return balls.length; }, setFree: f => { free = f; refresh(); }, setTool: t => { tool = t; refresh(); }, setLayer: l => { layer = l; refresh(); }, validate: () => validate(T, free ? null : stock), openGuide };
