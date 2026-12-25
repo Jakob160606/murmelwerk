@@ -168,14 +168,14 @@ const GRAY = '#9aa0a4';
 
 // ports = Kanten mit Öffnung, links = Rinnen, role = i (rein) / o (raus)
 const TILES = {
-  start:  { name: 'Startstein', color: '#eceee9', start: 1, ports: [0, 2, 4], links: [], role: { 0: 'o', 2: 'o', 4: 'o' }, info: 'Hier legst du bis zu drei Kugeln ein.' },
+  start:  { name: 'Startstein', color: '#eceee9', start: 1, ports: [0, 2, 4], links: [], role: { 0: 'o', 2: 'o', 4: 'o' }, info: 'Bis zu drei Kugeln. Aus jeder Öffnung rollt genau eine.' },
   kurve:  { name: 'Kurve', color: '#eceee9', ports: [0, 4, 1, 2], links: [[0, 4], [1, 2]], info: 'Hat zwei Rinnen: eine weite und eine enge Kurve.' },
   kreuz:  { name: 'Kreuzung', color: '#eceee9', ports: [0, 3, 1, 4], links: [[0, 3], [1, 4]], info: 'Zwei gerade Rinnen, die sich kreuzen.' },
   zwei:   { name: '2-in-1', color: '#eceee9', ports: [0, 2, 4], links: [[2, 0], [4, 0]], role: { 0: 'o', 2: 'i', 4: 'i' }, info: 'Zwei Wege werden zu einem.' },
   weiche: { name: 'Weiche', color: '#eceee9', ports: [0, 2, 4], links: [[0, 2], [0, 4]], sw: 1, role: { 0: 'i', 2: 'o', 4: 'o' }, info: 'Schickt die Kugeln abwechselnd nach links und rechts.' },
   drei:   { name: '3-in-1', color: '#eceee9', ports: [0, 2, 3, 4], links: [[2, 0], [3, 0], [4, 0]], role: { 0: 'o', 2: 'i', 3: 'i', 4: 'i' }, info: 'Drei Wege werden zu einem.' },
   wirbel: { name: 'Wirbel', color: '#eceee9', ports: [0, 3], links: [], role: { 0: 'i', 3: 'i' }, drop: 1, info: 'Die Kugel kreist und fällt durch das Loch nach unten. Darunter muss ein Fänger sein.' },
-  kanone: { name: 'Magnetkanone', color: '#eceee9', ports: [0, 3], links: [[3, 0]], role: { 0: 'o', 3: 'i' }, kick: 95, info: 'Eine Kugel kommt an, eine andere schießt schnell heraus. Vorher zwei Kugeln an den Magneten legen.' },
+  kanone: { name: 'Magnetkanone', color: '#eceee9', ports: [0, 3], links: [[3, 0]], role: { 0: 'o', 3: 'i' }, kick: 95, info: 'Eine Kugel kommt an, eine andere schießt schnell heraus. Schießt nur einmal: Vor jedem Start zwei Kugeln an den Magneten legen.' },
   fang:   { name: 'Fänger', color: '#eceee9', base: 1, ports: [0], links: [], role: { 0: 'o' }, open: 1, info: 'Fängt eine Kugel auf, die von oben fällt. Einsatz im Basisstein.' },
   fall:   { name: 'Freier Fall', color: '#eceee9', base: 1, ports: [0], links: [], role: { 0: 'i' }, drop: 1, info: 'Die Kugel fällt senkrecht nach unten. Darunter muss ein Fänger sein. Einsatz im Basisstein.' },
   splash: { name: 'Splash', color: '#eceee9', base: 1, ports: [0, 2, 4], links: [], role: { 0: 'o', 2: 'o', 4: 'o' }, open: 1, info: 'Fängt eine Kugel von oben auf und schickt sie zufällig in eine von drei Richtungen. Einsatz im Basisstein.' },
@@ -195,10 +195,10 @@ const TILES = {
   tunnelk: { name: 'Tunnelkurve', color: '#eceee9', set: 'Tunnel', ports: [0, 4], links: [[0, 4]], tube: 1, info: 'Eine weite Kurve mit Dach. Hier fliegt keine Kugel heraus.' },
   tunnelw: { name: 'Tunnelweiche', color: '#eceee9', set: 'Tunnel', ports: [0, 2, 4], links: [[0, 2], [0, 4]], tube: 1, sw: 1, role: { 0: 'i', 2: 'o', 4: 'o' }, info: 'Eine Weiche unter dem Dach. Man sieht vorher nicht, wohin die Kugel rollt.' },
   looping: { name: 'Looping', color: '#eceee9', set: 'Looping', ports: [0, 3], links: [[0, 3]], tube: 1, info: 'Einmal kopfüber. Die Kugel braucht viel Schwung: davor eine lange, steile Schiene bauen.' },
-  hammer: { name: 'Hammer', color: '#eceee9', set: 'Hammer', ports: [0, 3], links: [[3, 0]], role: { 0: 'o', 3: 'i' }, kick: 62, info: 'Die Kugel löst den Hammer aus und er schlägt eine zweite Kugel los. Vorher spannen und eine Kugel auflegen.' },
+  hammer: { name: 'Hammer', color: '#eceee9', set: 'Hammer', ports: [0, 3], links: [[3, 0]], role: { 0: 'o', 3: 'i' }, kick: 62, info: 'Die Kugel löst den Hammer aus und er schlägt eine zweite Kugel los. Schlägt nur einmal: Vor jedem Start spannen und eine Kugel auflegen.' },
   swap: { name: 'Color Swap', color: '#eceee9', set: 'Color Swap', ports: [0, 3], links: [[0, 3]], tube: 1, info: 'Die Kugel bleibt drin und eine andere rollt weiter. Vorher eine bunte Kugel hineinlegen.' },
-  vulkan: { name: 'Vulkan', color: '#eceee9', set: 'Vulkan', ports: [0, 2, 4, 3], links: [], role: { 0: 'o', 2: 'o', 4: 'o', 3: 'i' }, info: 'Die Kugel drückt auf den Knopf und bis zu drei Kugeln brechen aus. Vorher drei Kugeln hineinlegen.' },
-  spinner: { name: 'Spinner', color: '#eceee9', set: 'Spinner', start: 1, ports: [0, 1, 2, 3, 4, 5], links: [], role: { 0: 'o', 1: 'o', 2: 'o', 3: 'o', 4: 'o', 5: 'o' }, info: 'Ein Start für bis zu sechs Kugeln auf einmal.' },
+  vulkan: { name: 'Vulkan', color: '#eceee9', set: 'Vulkan', ports: [0, 2, 4, 3], links: [], role: { 0: 'o', 2: 'o', 4: 'o', 3: 'i' }, info: 'Die Kugel drückt auf den Knopf und bis zu drei Kugeln brechen aus. Bricht nur einmal aus: Vor jedem Start drei Kugeln hineinlegen.' },
+  spinner: { name: 'Spinner', color: '#eceee9', set: 'Spinner', start: 1, ports: [0, 1, 2, 3, 4, 5], links: [], role: { 0: 'o', 1: 'o', 2: 'o', 3: 'o', 4: 'o', 5: 'o' }, info: 'Bis zu sechs Kugeln auf einmal. Aus jeder Öffnung rollt genau eine.' },
   spirale: { name: 'Spirale', color: '#eceee9', set: 'Spirale', ports: [0, 3], links: [[3, 0]], role: { 0: 'o', 3: 'i' }, tube: 1, up: { 3: 4 }, cut: [0], info: 'Die Kugel kreist nach unten. Der Eingang liegt zwei große Höhensteine höher als der Ausgang: vier grüne Teile zusammenstecken.' },
   lift: { name: 'Lift', color: '#eceee9', set: 'Lift', ports: [0, 3], links: [[3, 0]], role: { 0: 'o', 3: 'i' }, up: { 0: 7 }, cut: [3], info: 'Hebt die Kugel dreieinhalb große Höhensteine hoch. Du bedienst den Hebel.' },
 };
@@ -208,8 +208,8 @@ const RAILS = {
   4: { key: 'lang', name: 'Schiene lang', letter: 'L', color: GRAY, max: 8 },
 };
 // max = größter Höhenunterschied, bei dem die echte Schiene noch richtig einrastet (2,5 / 3,5 / 4 große Höhensteine, Fan-Dokumentation Seite 8)
-const STOCK_NAMES = { gross: 'Höhenstein groß', klein: 'Höhenstein klein', saeule: 'Säule', ...Object.fromEntries(Object.entries(TILES).map(([k, t]) => [k, t.name])), basis: 'Basisstein', kurz: 'Schiene kurz', mittel: 'Schiene mittel', lang: 'Schiene lang', leiter: 'Zielleiter', ebene: 'Durchsichtige Ebene', platte: 'Grundplatte' };
-const STARTER = { ...Object.fromEntries(Object.keys(TILES).map(k => [k, 0])), saeule: 0, gross: 40, klein: 12, start: 1, kurve: 21, kreuz: 3, zwei: 0, weiche: 2, drei: 1, wirbel: 1, kanone: 1, fang: 2, fall: 1, splash: 1, ziel: 1, basis: 4, kurz: 9, mittel: 6, lang: 3, leiter: 1, ebene: 2, platte: 4 };
+const STOCK_NAMES = { gross: 'Höhenstein groß', klein: 'Höhenstein klein', saeule: 'Säule', ...Object.fromEntries(Object.entries(TILES).map(([k, t]) => [k, t.name])), basis: 'Basisstein', kurz: 'Schiene kurz', mittel: 'Schiene mittel', lang: 'Schiene lang', leiter: 'Zielleiter', kugel: 'Kugel', ebene: 'Durchsichtige Ebene', platte: 'Grundplatte' };
+const STARTER = { ...Object.fromEntries(Object.keys(TILES).map(k => [k, 0])), saeule: 0, gross: 40, klein: 12, start: 1, kurve: 21, kreuz: 3, zwei: 0, weiche: 2, drei: 1, wirbel: 1, kanone: 1, fang: 2, fall: 1, splash: 1, ziel: 1, basis: 4, kurz: 9, mittel: 6, lang: 3, leiter: 1, kugel: 6, ebene: 2, platte: 4 };
 
 const emptyTrack = () => ({ name: 'Meine Bahn', plates: [2, 2], cells: {}, levels: [], rails: [], nid: 1 });
 const key = (L, q, r) => L + ':' + q + ',' + r;
@@ -325,11 +325,14 @@ function prune(T) { // Schienen ohne gültige Enden und Steine außerhalb entfer
   T.rails = T.rails.filter(r => railInfo(ix, r));
 }
 
+// Kugeln: eine je benutzter Startöffnung und alles, was vorher geladen wird
+const LOAD = { kanone: 2, hammer: 1, vulkan: 3, swap: 1 };
 function usage(T) {
   const u = Object.fromEntries(Object.keys(STARTER).map(k => [k, 0])), ix = index(T);
   u.platte = T.plates[0] * T.plates[1]; u.ebene = T.levels.length;
   for (const e of ix.items) if (STONES[e.it]) u[STONES[e.it]]++; else { u[e.it.t]++; if (TILES[e.it.t].base) u.basis++; }
   for (const r of T.rails) { const i = railInfo(ix, r); if (i) u[i.leiter ? 'leiter' : i.spec.key]++; }
+  for (const t of Object.values(ix.tiles)) u.kugel += TILES[t.t].start ? startDirs(T, ix, t).length : LOAD[t.t] || 0;
   return u;
 }
 
@@ -377,8 +380,8 @@ function railPath(ix, i, n = 40) {
   return Array.from({ length: n + 1 }, (_, k) => { const t = k / n, s = EDGE + L * t; return [ax + u[0] * s, y0 + (y1 - y0) * S(t), az + u[1] * s]; });
 }
 
-function trace(T, startId, dir, sw = {}, v0 = 0) {
-  const ix = index(T), P = PHYS, X = [], Z = [], F = [], C = [], K = [], MU = [], TAG = [], rec = [], ev = [], seen = [startId];
+function* trace(T, startId, dir, st, v0 = 0) {
+  const ix = index(T), P = PHYS, X = [], Z = [], F = [], C = [], K = [], MU = [], TAG = [], rec = [], ev = [], seen = [startId], when = [[0, startId]]; let live = Infinity;
   let s = 0, v = v0, y = 0, vy = 0, u = 0, air = false, i = 0, time = 0, nextRec = 0, back0 = 0, ang = 0, floorNow = 0;
   const put = (x, yy, z) => { while (time >= nextRec) { rec.push(x, yy + P.r, z); nextRec += 1 / P.hz; } };
   const reset = () => { X.length = Z.length = F.length = C.length = K.length = MU.length = TAG.length = 0; s = 0; i = 0; air = false; vy = 0; ang = 0; };
@@ -428,7 +431,7 @@ function trace(T, startId, dir, sw = {}, v0 = 0) {
       time += h; put(cx + x, yb + funnelY(r), cz + z); }
     for (let n = 0; n < 60 && r > 0.02; n++) { x *= 0.94; z *= 0.94; r = Math.hypot(x, z); time += 0.001; put(cx + x, yb + 0.3 - n * n * 0.00005, cz + z); }
   }
-  const end = (ok, msg, id, spawn) => { for (let n = 0; n < 40; n++) { const l = rec.length; if (l) rec.push(rec[l - 3], rec[l - 2], rec[l - 1]); } return { ok, msg, id, rec, ev, seen, time, spawn }; };
+  const end = (ok, msg, id, spawn) => { for (let n = 0; n < 40; n++) { const l = rec.length; if (l) rec.push(rec[l - 3], rec[l - 2], rec[l - 1]); } return { ok, msg, id, rec, ev, seen, when, time, live: Math.min(live, time), spawn }; };
   const place = (t, pts, fl) => { const [x, z] = world(t.q, t.r), yb = t.z * UNIT, a = t.rot * Math.PI / 3, co = Math.cos(a), si = Math.sin(a); return pts.map(p => [x + p[0] * co - p[1] * si, yb + (p.length > 2 ? p[2] : typeof fl === 'function' ? fl(Math.hypot(p[0], p[1])) : fl ?? FL), z + p[0] * si + p[1] * co]); };
   const fail = why => { const g = TAG[i] || {}, o = g.tile || (why === 'raus' && g.rail[1]); if (why === 'raus') { flyOff(); return end(false, `Die Kugel ist zu schnell und fliegt bei ${TILES[o.t].name} ${label(o)} aus der Kurve. Baue davor weniger Gefälle ein.`, o.id); }
     if (g.rail) return end(false, `Die Kugel bleibt auf der Schiene zwischen ${label(g.rail[0])} und ${label(g.rail[1])} stehen. Baue ${label(g.rail[0])} höher oder ${label(g.rail[1])} niedriger.`, g.rail[0].id);
@@ -440,7 +443,7 @@ function trace(T, startId, dir, sw = {}, v0 = 0) {
     const rl = railDirs(T, ix, t.id).find(x => x.d === d), inD = m6(d + 3); let o;
     if (rl) {
       const j = railInfo(ix, rl.rl); let pts = railPath(ix, j); if (j.b && j.b.id === t.id) pts = pts.reverse();
-      if (j.leiter) { add(pts, { tile: t }, 0.12); why = roll(); if (why === 'raus') return fail(why); return end(true, 'Die Kugel ist auf der Zielleiter angekommen.', t.id); }
+      if (j.leiter) { live = time; add(pts, { tile: t }, 0.12); why = roll(); if (why === 'raus') return fail(why); return end(true, 'Die Kugel ist auf der Zielleiter angekommen.', t.id); }
       o = j.a.id === t.id ? j.b : j.a; add(pts, { rail: [t, o] }); if (why = roll()) return fail(why);
     } else {
       const ns = neighbours(ix, t, d); if (why = roll()) return fail(why);
@@ -448,9 +451,9 @@ function trace(T, startId, dir, sw = {}, v0 = 0) {
       if (!o) return end(false, ns.some(n => pz(n, inD) > zt && pz(n, inD) < zt + 4) ? `Nach ${label(t)} kommt eine Stufe nach oben. Da kommt die Kugel nicht hoch.` : `Nach ${TILES[t.t].name} ${label(t)} geht es nicht weiter. Es fehlt eine Schiene oder ein Stein.`, t.id);
       if (!ports(o).includes(inD)) return end(false, `${TILES[o.t].name} ${label(o)} ist falsch gedreht. Die Kugel kommt nicht hinein.`, o.id);
     }
-    const rel = relPort(o, inD), def = TILES[o.t]; seen.push(o.id); v *= P.joint; u *= P.joint;
+    const rel = relPort(o, inD), def = TILES[o.t]; seen.push(o.id); when.push([time, o.id]); v *= P.joint; u *= P.joint;
     if (def.start || def.open) return end(false, `In ${def.name} ${label(o)} kann keine Kugel hineinrollen.`, o.id);
-    if (o.t === 'ziel') { add(place(o, [...straight(rel, EDGE, 1.72, 5), ...straight(rel, 1.7, -1.6, 24)], r => r > 1.7 ? FL + 0.37 * Math.max(0, 1 - (r - 1.7) / 0.8) * 0 : Math.min(FL, dishY(r))), { tile: o }, 0.09);
+    if (o.t === 'ziel') { live = time; add(place(o, [...straight(rel, EDGE, 1.72, 5), ...straight(rel, 1.7, -1.6, 24)], r => r > 1.7 ? FL + 0.37 * Math.max(0, 1 - (r - 1.7) / 0.8) * 0 : Math.min(FL, dishY(r))), { tile: o }, 0.09);
       const lim = time + 1.6; while (time < lim) { why = roll(); if (why) break; s = C[C.length - 1] - 0.01; v = -v * 0.3; u = -u * 0.3; if (Math.abs(v) < 3) break; } return end(true, 'Die Kugel ist im Ziel.', o.id); }
     if (def.drop) {
       const [cx, cz] = world(o.q, o.r), yb = o.z * UNIT;
@@ -458,20 +461,23 @@ function trace(T, startId, dir, sw = {}, v0 = 0) {
       if (o.t !== 'fall') { const n = X.length - 1; swirl(cx, cz, yb, X[n] - cx, Z[n] - cz); }
       const below = Object.values(ix.tiles).filter(x => x.q === o.q && x.r === o.r && x.top <= o.z).sort((a, b) => b.z - a.z)[0], y0 = rec[rec.length - 2] - P.r;
       if (!below) { drop(cx, cz, y0, ix.base[0]); return end(false, `Unter ${def.name} ${label(o)} fehlt ein Fänger. Die Kugel fällt ins Leere.`, o.id); }
-      const hit = drop(cx, cz, y0, below.z * UNIT + (below.t === 'ziel' ? 0.3 : outFloor(0))); seen.push(below.id);
+      const hit = drop(cx, cz, y0, below.z * UNIT + (below.t === 'ziel' ? 0.3 : outFloor(0))); seen.push(below.id); when.push([time, below.id]);
       if (below.t === 'ziel') return end(true, 'Die Kugel ist ins Ziel gefallen.', below.id);
       if (!TILES[below.t].open) return end(false, `Unter ${def.name} ${label(o)} liegt ${TILES[below.t].name}. Dort muss ein Fänger hin.`, below.id);
-      let r = 0; if (below.t === 'splash') { sw[below.id] = ((sw[below.id] ?? -1) + 1) % 3; r = sw[below.id] * 2; }
+      let r = 0; if (below.t === 'splash') { yield time; r = st.splash() * 2; }
       t = below; d = m6(r + t.rot); reset(); add(place(t, straight(r, 0.02, EDGE), outFloor), { tile: t }); v = 8 + hit * 0.12; y = F[0]; continue;
     }
     if (o.t === 'vulkan' && rel === 3) { // Der Knopf lässt die Kugeln im Vulkan los, die ankommende bleibt liegen
       add(place(o, straight(3, EDGE, 2.1, 4)), { tile: o }); if (why = roll()) return fail(why);
+      yield time; if (st.used[o.id]) return end(false, `Der Vulkan ${label(o)} ist schon ausgebrochen. Er wirkt nur einmal, also darf nur eine Kugel hineinrollen.`, o.id); st.used[o.id] = 1;
       const spawn = [0, 2, 4].map(p => m6(p + o.rot)).filter(x => leads(T, ix, o, x)).map(x => ({ id: o.id, d: x, at: time })); ev.push({ t: time, burst: o.id });
       return end(spawn.length > 0, spawn.length ? 'Der Vulkan ist ausgebrochen.' : `Am Vulkan ${label(o)} fehlt noch ein Weg für die Kugeln.`, o.id, spawn);
     }
     let out;
-    if (def.sw && rel === 0) { sw[o.id] = !sw[o.id]; out = sw[o.id] ? 4 : 2; ev.push({ t: time, flip: o.id, out }); }
-    else { const l = def.links.find(l => l[0] === rel) || def.links.find(l => l[1] === rel && (!def.role?.[rel] || o.t === 'weiche')); if (l) out = l[0] === rel ? l[1] : l[0]; }
+    if (def.sw && rel === 0) { yield time; out = st.next[o.id] || 2; st.next[o.id] = 6 - out; st.hit[o.id] = 1; ev.push({ t: time + 0.12, flip: o.id, out }); }
+    else if (def.sw && o.t === 'weiche') { yield time; // Rückwärts durch die Weiche: geht nur, wenn die Wippe diese Seite freigibt. Vor dem ersten Mal stellt man sie von Hand
+      if (st.hit[o.id] && (st.next[o.id] || 2) !== rel) return end(false, `Die Wippe der Weiche ${label(o)} versperrt der Kugel den Weg.`, o.id); st.next[o.id] = rel; st.hit[o.id] = 1; out = 0; }
+    else { const l = def.links.find(l => l[0] === rel) || def.links.find(l => l[1] === rel && !def.role?.[rel]); if (l) out = l[0] === rel ? l[1] : l[0]; }
     if (out === undefined) return end(false, `Die Kugel kommt von der falschen Seite in ${def.name} ${label(o)}. Drehe den Stein.`, o.id);
     const [ox, oz] = world(o.q, o.r), yb = o.z * UNIT, ua = dirPt(out + o.rot, 1), side = [-ua[1], ua[0]];
     if (o.t === 'lift') { // von Hand nach oben gehoben
@@ -487,6 +493,7 @@ function trace(T, startId, dir, sw = {}, v0 = 0) {
       v = Math.sqrt(v2) * 0.93; reset(); add(bend(0, 0.75, EDGE, 0), { tile: o, wall: 1 }); y = F[0];
     } else if (def.kick) { // Stoß über den Magneten: die äußere Kugel übernimmt den Impuls und den Zug des Magneten
       add(place(o, straight(3, EDGE, 1.04)), { tile: o }); if (why = roll()) return fail(why);
+      yield time; if (st.used[o.id]) return end(false, o.t === 'hammer' ? `Der Hammer ${label(o)} hat schon geschlagen. Er wirkt nur einmal, also darf nur eine Kugel hineinrollen.` : `Die Magnetkanone ${label(o)} hat schon geschossen. Sie schießt nur einmal, die zweite Kugel bleibt am Magneten hängen.`, o.id); st.used[o.id] = 1;
       ev.push({ t: time, kick: o.id }); v = Math.sqrt(0.6 * v * v + def.kick * def.kick); reset(); add(place(o, straight(0, 2.3, EDGE, 4)), { tile: o }); y = F[0]; const n = rec.length; rec.push(X[0], F[0] + P.r, Z[0]); nextRec += 1 / P.hz;
     } else { if (o.t === 'swap') { ev.push({ t: time + 0.12, swap: o.id }); v *= 0.8; } add(place(o, o.t === 'spirale' ? spiralPath() : tilePath(o.t, rel, out)), { tile: o, wall: def.tube }); }
     d = m6(out + o.rot); t = o;
@@ -495,19 +502,47 @@ function trace(T, startId, dir, sw = {}, v0 = 0) {
 }
 const leads = (T, ix, t, d) => railDirs(T, ix, t.id).some(x => x.d === d) || neighbours(ix, t, d).some(n => pz(n, m6(d + 3)) <= pz(t, d) && ports(n).includes(m6(d + 3)));
 const startDirs = (T, ix, s) => ports(s).filter(d => leads(T, ix, s, d));
-function runAll(T) { // eine Kugel je angeschlossener Öffnung am Start; mehr Runden, damit Weiche und Splash alle Wege zeigen
-  const ix = index(T), sw = {}, out = [], all = Object.values(ix.tiles), n = all.filter(t => TILES[t.t].sw).length;
-  const rounds = (n ? 2 ** Math.min(n, 2) : 1) * (all.some(t => t.t === 'splash') ? 3 : 1);
-  let lane = 0;
-  const go = (id, d, v0, at, ln) => { const r = trace(T, id, d, sw, v0); r.at = at; r.lane = ln; out.push(r); for (const s of r.spawn || []) if (out.length < 60) go(s.id, s.d, 24, at + s.at, lane++); };
-  for (let i = 0; i < rounds; i++) for (const s of all) if (TILES[s.t].start) { const t0 = i * 2.6; startDirs(T, ix, s).forEach(d => go(s.id, d, 0, t0, lane++)); }
+// Ein Druck auf den Start. Alle Kugeln rollen gleichzeitig, dran ist immer die, deren Uhr am weitesten zurück ist.
+// o.next: Stellung der Weichen (Ausgang 2 oder 4), o.splash: wählt die Richtung im Splash (0 bis 2)
+function launch(T, o = {}) {
+  const ix = index(T), st = { next: { ...o.next }, hit: {}, used: {}, splash: o.splash || (() => 0) }; let out = [], q = [];
+  const go = (id, d, v0, at, from) => { const r = { at, from, lane: out.length }; out.push(r); q.push({ r, g: trace(T, id, d, st, v0), t: at }); };
+  for (const s of Object.values(ix.tiles)) if (TILES[s.t].start) startDirs(T, ix, s).forEach(d => go(s.id, d, 0, 0));
+  while (q.length) {
+    const b = q.reduce((a, c) => c.t < a.t ? c : a), x = b.g.next(); if (!x.done) { b.t = b.r.at + x.value; continue; }
+    q = q.filter(c => c !== b); Object.assign(b.r, x.value); for (const s of x.value.spawn || []) if (out.length < 40) go(s.id, s.d, 24, b.r.at + s.at, b.r);
+  }
+  for (let n = 0; n < 6; n++) {
+    let c = null; for (let i = 0; i < out.length; i++) for (let k = i + 1; k < out.length; k++) { const h = meet(ix, out[i], out[k]); if (h && (!c || h.t < c.t)) c = h; } if (!c) break;
+    for (const r of [c.a, c.b]) { const f = Math.floor((c.t - r.at) * PHYS.hz), p = r.rec.slice(f * 3, f * 3 + 3); r.rec = r.rec.slice(0, f * 3 + 3); for (let m = 0; m < 60; m++) r.rec.push(...p); r.time = r.live = c.t - r.at; r.ok = false; r.id = c.o.id; r.ev = r.ev.filter(e => e.t <= r.time); r.msg = `Bei ${TILES[c.o.t].name} ${label(c.o)} stoßen zwei Kugeln zusammen. Mache einen der beiden Wege länger oder kürzer.`; out = out.filter(x => x.from !== r || x.at <= c.t); }
+  }
+  return out;
+}
+// Treffen sich zwei Kugeln? Auffahren in gleicher Richtung ist harmlos, im Wirbel kreisen mehrere zusammen
+function meet(ix, a, b) {
+  const h = 1 / PHYS.hz, D = 2 * PHYS.r * 0.96, t1 = Math.min(a.at + a.live, b.at + b.live) - h, pos = (r, t) => { const f = (t - r.at) * PHYS.hz, i = Math.floor(f + 1e-6), q = Math.max(0, f - i), R = r.rec, j = i * 3; return [0, 1, 2].map(k => R[j + k] + ((R[j + 3 + k] ?? R[j + k]) - R[j + k]) * q); };
+  const where = (r, t) => { let id; for (const w of r.when) if (w[0] <= t - r.at + 1e-6) id = w[1]; return ix.tiles[id]; }, dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2], sub = (u, v) => [u[0] - v[0], u[1] - v[1], u[2] - v[2]];
+  let t = Math.max(a.at, b.at), A = pos(a, t), B = pos(b, t);
+  for (; t < t1; t += h) {
+    const A2 = pos(a, t + h), B2 = pos(b, t + h), p = sub(B, A), va = sub(A2, A), vb = sub(B2, B), w = sub(vb, va); A = A2; B = B2;
+    const pp = dot(p, p), ww = dot(w, w), pw = dot(p, w); if (pp > 60 || pw >= 0 || ww < (25 * h) ** 2 || dot(va, va) > 9 || dot(vb, vb) > 9) continue;
+    const k = Math.min(1, -pw / ww); if (pp + 2 * k * pw + k * k * ww > D * D) continue;
+    if (dot(va, vb) > 0.8 * Math.sqrt(dot(va, va) * dot(vb, vb))) continue; const o = where(a, t); if (o === where(b, t) && TILES[o.t].drop) continue;
+    return { t, a, b, o };
+  }
+  return null;
+}
+// Alle Möglichkeiten durchspielen: jede Stellung der Weichen, jede Richtung im Splash
+function runAll(T) {
+  const all = Object.values(index(T).tiles), W = all.filter(t => TILES[t.t].sw), S = all.some(t => t.t === 'splash') ? 3 : 1, out = [];
+  for (let i = 0; i < 2 ** Math.min(W.length, 3); i++) for (let k = 0; k < S; k++) { let n = k; out.push(...launch(T, { next: Object.fromEntries(W.map((t, j) => [t.id, i >> j % 3 & 1 ? 4 : 2])), splash: () => n++ % 3 })); }
   return out;
 }
 
 // ---------- Prüfung ----------
 function validate(T, stock) {
   const ix = index(T), out = [], err = (msg, o = {}) => out.push({ msg, ...o }), tiles = Object.values(ix.tiles), u = usage(T);
-  if (stock) for (const k in u) if (u[k] > (stock[k] ?? 0)) err(`${STOCK_NAMES[k]}: ${u[k]} verbaut, aber nur ${stock[k] ?? 0} vorhanden.`, { stock: k });
+  if (stock) for (const k in u) if (u[k] > (stock[k] ?? 0)) err(k === 'kugel' ? `Ihr braucht ${u[k]} Kugeln, habt aber nur ${stock[k] ?? 0}.` : `${STOCK_NAMES[k]}: ${u[k]} verbaut, aber nur ${stock[k] ?? 0} vorhanden.`, { stock: k });
   for (const k in T.cells) T.cells[k].forEach((it, i, s) => { if (it.id && i < s.length - 1 && !TILES[it.t].open) err(`Auf ${TILES[it.t].name} ${label(unkey(k))} darf nichts stehen.`, { id: it.id }); else if (it.id && s[i + 1] && !s[i + 1].id) err(`Auf ${TILES[it.t].name} ${label(unkey(k))} liegt ein Höhenstein. Da passt keine Kugel durch.`, { id: it.id }); });
   T.levels.forEach((lv, n) => {
     const s = ix.supports[n + 1], a = s.filter(p => dist(p, lv)).map(p => { const w = world(p.q - lv.q, p.r - lv.r); return Math.atan2(w[1], w[0]); }).sort((x, y) => x - y);
@@ -702,7 +737,7 @@ function trackName(T, rnd = Math.random) {
   const a = [...(u.looping ? ['Looping', 'Kopfüber'] : []), ...(u.vulkan ? ['Vulkan', 'Lava'] : []), ...(u.kanone ? ['Raketen', 'Kanonen'] : []), ...(u.wirbel ? ['Wirbel', 'Strudel'] : []), ...(u.tunnelg || u.tunnelk || u.tunnelw ? ['Maulwurfs'] : []), ...(u.lift ? ['Gipfel'] : []), ...(u.hammer ? ['Donner'] : []), 'Blitz', 'Drachen', 'Adler', 'Turbo', 'Gewitter', 'Schlangen', 'Kometen', 'Wolken', 'Piraten', 'Abenteuer'];
   return pick(a) + pick(n > 14 ? ['gebirge', 'express', 'schlucht', 'festung'] : n > 8 ? ['pass', 'rennen', 'tal', 'strecke'] : ['kurve', 'hügel', 'sprint', 'rutsche']);
 }
-if (typeof module !== 'undefined') module.exports = { SIZES, generate, trackName, migrate, stones, pz, STOCK_NAMES, DIRS, TILES, RAILS, STARTER, emptyTrack, key, unkey, fromCR, toCR, label, dist, line, index, onPlates, inLayer, connect, removeTile, prune, usage, trace, runAll, validate, buildSteps, partsOf, bestRot, tileItem, hexDisk, m6, ports };
+if (typeof module !== 'undefined') module.exports = { SIZES, generate, trackName, migrate, stones, pz, STOCK_NAMES, DIRS, TILES, RAILS, STARTER, emptyTrack, key, unkey, fromCR, toCR, label, dist, line, index, onPlates, inLayer, connect, removeTile, prune, usage, launch, runAll, validate, buildSteps, partsOf, bestRot, tileItem, hexDisk, m6, ports };
 </script>
 <script>const DEMOS=[{"name":"Schlangenpfad","plates":[2,2],"cells":{"0:9,-3":[{"id":1,"t":"ziel","r":1}],"0:4,6":["G","G","G","G","G","G",{"id":2,"t":"start","r":1}],"0:2,6":["G","G","G","G","G",{"id":3,"t":"kreuz","r":1}],"0:0,6":["G","G","G","G","K",{"id":4,"t":"kurve","r":2}],"0:0,4":["G","G","G",{"id":5,"t":"kurve","r":3}],"0:4,0":["G","G",{"id":6,"t":"kreuz","r":0}],"0:7,-3":["G","K",{"id":7,"t":"kurve","r":4}]},"levels":[],"rails":[{"a":2,"b":3},{"a":3,"b":4},{"a":4,"b":5},{"a":5,"b":6},{"a":6,"b":7},{"a":7,"b":1}],"nid":8},{"name":"Hin und Her","plates":[2,2],"cells":{"0:3,5":[{"id":1,"t":"ziel","r":1}],"0:8,-2":["G","G","G","G","G","G","G",{"id":2,"t":"start","r":1}],"0:5,-2":["G","G","G","G","G","G","K",{"id":3,"t":"kurve","r":1}],"0:5,0":["G","G","G","G","G",{"id":4,"t":"weiche","r":0}],"0:2,3":["G","G","G","G","K",{"id":5,"t":"kurve","r":1}],"0:0,3":["G","G","G","K",{"id":6,"t":"kurve","r":1}],"0:0,5":["G","G","K",{"id":7,"t":"kurve","r":2}],"0:8,0":["G","G","G","G",{"id":8,"t":"kurve","r":3}],"0:6,2":["G","G","K",{"id":9,"t":"kreuz","r":0}]},"levels":[],"rails":[{"a":2,"b":3},{"a":3,"b":4},{"a":4,"b":5},{"a":5,"b":6},{"a":6,"b":7},{"a":7,"b":1},{"a":4,"b":8},{"a":8,"b":9},{"a":9,"b":1}],"nid":10},{"name":"Wirbelturm","plates":[2,2],"cells":{"0:8,-3":["G","G","G","G","G"],"0:10,-1":["G","G","G","G","G"],"0:6,1":["G","G","G","G","G"],"0:7,-1":[{"id":1,"t":"fang","r":3}],"1:7,-1":[{"id":2,"t":"wirbel","r":2}],"1:10,-1":["G","G","G",{"id":3,"t":"start","r":1}],"0:7,1":[{"id":4,"t":"kanone","r":3}],"0:7,4":["G","G",{"id":5,"t":"kurve","r":0}],"0:0,7":[{"id":6,"t":"ziel","r":0}],"0:4,7":["G","K",{"id":7,"t":"kurve","r":1}]},"levels":[{"q":8,"r":-1,"on":0}],"rails":[{"a":3,"b":2},{"a":1,"b":4},{"a":4,"b":5},{"a":5,"b":7},{"a":7,"b":6}],"nid":8},{"name":"Großes Wettrennen","plates":[2,2],"cells":{"0:6,6":["G","G","G","G","G","G",{"id":1,"t":"start","r":5}],"0:3,6":["G","G","G","G","G",{"id":2,"t":"kurve","r":2}],"0:3,4":["G","G","G","G","K",{"id":3,"t":"weiche","r":3}],"0:7,0":["G","G","G","K",{"id":4,"t":"kurve","r":4}],"0:9,0":["G","G","G",{"id":9,"t":"kreuz","r":2}],"0:11,0":["G","G",{"id":11,"t":"kurve","r":3}],"0:7,4":[{"id":12,"t":"ziel","r":1}],"0:1,4":["G","G","G","G",{"id":13,"t":"kurve","r":2}],"0:1,1":["G","G",{"id":14,"t":"kurve","r":5}],"0:0,1":["G","G",{"id":15,"t":"kurve","r":1}],"0:0,5":[{"id":16,"t":"kreuz","r":3}],"0:9,3":["G","G","G","G","G",{"id":31,"t":"kurve","r":0}],"0:9,-2":["G","G","K",{"id":186,"t":"kreuz","r":5}],"0:9,-3":["G","K",{"id":192,"t":"kurve","r":5}],"0:7,-3":["G",{"id":193,"t":"kurve","r":4}],"0:5,-1":["K",{"id":194,"t":"kurve","r":3}],"0:5,2":[{"id":196,"t":"kanone","r":3}],"0:5,4":["K",{"id":211,"t":"kurve","r":2}]},"levels":[],"rails":[{"a":1,"b":2},{"a":2,"b":3},{"a":3,"b":4},{"a":4,"b":9},{"a":9,"b":11},{"a":11,"b":12},{"a":3,"b":13},{"a":13,"b":14},{"a":15,"b":16},{"a":16,"e":3},{"a":1,"b":31},{"a":31,"b":9},{"a":9,"b":186},{"a":192,"b":193},{"a":193,"b":194},{"a":194,"b":196},{"a":196,"b":211},{"a":211,"b":12}],"nid":212},{"name":"Zwei Wege","plates":[2,2],"cells":{"0:1,5":["G","G","G","G","G","G","G","K",{"id":1,"t":"start","r":0}],"0:3,5":["G","G","G","G","G","G","K",{"id":2,"t":"weiche","r":5}],"0:3,6":["G","G","G","G","G","G",{"id":3,"t":"kurve","r":0}],"0:1,8":["G","G","G","G","K",{"id":12,"t":"kurve","r":1}],"0:0,8":["G","G","G","G","K",{"id":13,"t":"kurve","r":2}],"0:0,5":["G","G","G","G",{"id":15,"t":"kreuz","r":2}],"0:0,3":["G","K",{"id":16,"t":"kanone","r":0}],"0:0,1":[{"id":17,"t":"ziel","r":3}],"0:5,3":["G","G","G","G","K",{"id":42,"t":"weiche","r":4}],"0:7,3":["G","G","K",{"id":43,"t":"kreuz","r":5}],"0:9,3":["G",{"id":44,"t":"kurve","r":1}],"0:11,1":["K",{"id":47,"t":"kurve","r":0}],"0:11,-2":[{"id":51,"t":"kurve","r":5}],"0:8,-2":[{"id":53,"t":"kreuz","r":2}],"0:5,-1":["G","K",{"id":64,"t":"kurve","r":5}],"0:2,-1":["K",{"id":81,"t":"kurve","r":4}]},"levels":[],"rails":[{"a":1,"b":2},{"a":3,"b":12},{"a":13,"b":15},{"a":15,"b":16},{"a":16,"b":17},{"a":2,"b":42},{"a":42,"b":43},{"a":43,"b":44},{"a":44,"b":47},{"a":47,"b":51},{"a":51,"b":53},{"a":53,"e":5},{"a":42,"b":64},{"a":64,"b":81},{"a":81,"b":17}],"nid":82},{"name":"Loopingjagd","plates":[2,2],"cells":{"0:4,-2":["G","G","G","G","G","K",{"id":1,"t":"start","r":4}],"0:3,-1":["G","G","G","G","K",{"id":2,"t":"kanone","r":4}],"0:1,1":["G","G","G","G","G","G","K",{"id":8,"t":"weiche","r":1}],"0:1,3":["G","G","G","G","G","K",{"id":11,"t":"looping","r":3}],"0:1,5":["G","G","G",{"id":37,"t":"quer","r":0}],"0:1,7":["K",{"id":40,"t":"kurve","r":2}],"0:4,7":[{"id":51,"t":"tunnelk","r":1}],"0:6,5":[{"id":65,"t":"gekreuzt","r":3}],"0:7,5":[{"id":66,"t":"ziel","r":5}],"0:0,1":["G","G","G","G","G","K",{"id":68,"t":"kurve","r":0}],"0:2,-1":["G","G","G",{"id":69,"t":"gerade2","r":5}],"0:2,2":[{"id":70,"t":"ziel","r":0}]},"levels":[],"rails":[{"a":2,"b":8},{"a":8,"b":11},{"a":11,"b":37},{"a":37,"b":40},{"a":40,"b":51},{"a":51,"b":65},{"a":68,"b":69},{"a":69,"b":70}],"nid":71},{"name":"Vulkanausbruch","plates":[2,2],"cells":{"0:10,-3":["G","G","G","G","G","G",{"id":1,"t":"start","r":4}],"0:7,0":["G","G","G","G","G","K",{"id":2,"t":"kreuz","r":3}],"0:4,3":["G","G","G","G","G",{"id":3,"t":"vulkan","r":4}],"0:7,3":["G","G","G","G",{"id":4,"t":"kanone","r":2}],"0:9,3":["G","G","G","G","G",{"id":11,"t":"weiche","r":5}],"0:11,1":["G","G","G","G",{"id":14,"t":"kurve2","r":3}],"0:11,-1":["G","G","G",{"id":15,"t":"kurve2","r":5}],"0:9,-1":["K",{"id":20,"t":"tunnelg","r":5}],"0:5,-1":[{"id":33,"t":"tunnelk","r":4}],"0:2,2":[{"id":37,"t":"ziel","r":1}],"0:9,4":["G","G","G","G","K",{"id":38,"t":"schleife","r":5}],"0:6,4":["G",{"id":39,"t":"zweikr","r":5}],"0:5,4":[{"id":40,"t":"ziel","r":2}],"0:1,6":["G","G","G","G",{"id":47,"t":"tunnelg","r":1}],"0:0,7":["G","G","G","K",{"id":48,"t":"tunnelk","r":3}],"0:0,9":["G","G","G",{"id":54,"t":"gerade2","r":2}],"0:2,7":["G","G",{"id":55,"t":"kreuz3","r":2}],"0:4,5":["G",{"id":56,"t":"kurve","r":4}],"0:7,5":[{"id":57,"t":"ziel","r":5}]},"levels":[],"rails":[{"a":1,"b":2},{"a":2,"b":3},{"a":3,"b":4},{"a":4,"b":11},{"a":11,"b":14},{"a":14,"b":15},{"a":15,"b":20},{"a":20,"b":33},{"a":33,"b":37},{"a":38,"b":39},{"a":3,"b":47},{"a":48,"b":54},{"a":54,"b":55},{"a":55,"b":56},{"a":56,"b":57}],"nid":58},{"name":"Riesengebirge","plates":[4,2],"cells":{"0:13,0":["S","G","G",{"id":1,"t":"start","r":2}],"0:20,-2":["S",{"id":2,"t":"start","r":2}],"0:16,0":["S","G",{"id":4,"t":"tunnelw","r":5}],"0:18,-2":["S","K",{"id":35,"t":"weiche","r":4}],"0:18,-5":["G","G","G","G","G","G",{"id":36,"t":"swap","r":0}],"0:18,-6":["G","G","G","G","G","G",{"id":37,"t":"tunnelk","r":5}],"0:14,-6":["G","G","G","G","K",{"id":38,"t":"zweikl","r":1}],"0:14,-5":["G","G","G","G","K",{"id":39,"t":"quer","r":0}],"0:14,-4":["G","G","G","G",{"id":40,"t":"tunnelg","r":3}],"0:14,-2":["G","K",{"id":57,"t":"kurve3","r":1}],"0:11,-2":[{"id":78,"t":"ziel","r":2}],"0:19,-2":["S",{"id":100,"t":"tunnelk","r":1}],"0:22,-5":["G","G","G","G","G",{"id":102,"t":"kurve","r":0}],"0:22,-8":["G",{"id":103,"t":"spirale","r":0}],"0:22,-10":["K",{"id":111,"t":"kreuz3","r":2}],"0:22,-11":[{"id":112,"t":"ziel","r":3}],"0:16,1":["S",{"id":113,"t":"kurve","r":5}],"0:18,-1":["G","G","G","G","G","G",{"id":130,"t":"schleife","r":4}],"0:14,-1":["G","G",{"id":131,"t":"looping","r":2}],"0:10,-1":["G","K",{"id":149,"t":"kurve","r":4}],"0:8,1":["G",{"id":150,"t":"gekreuzt","r":2}],"0:8,2":["G",{"id":151,"t":"kurve","r":0}],"0:6,4":["K",{"id":152,"t":"tunnelg","r":4}],"0:5,5":[{"id":153,"t":"kurve","r":3}],"0:5,6":[{"id":154,"t":"ziel","r":0}],"0:22,-2":["G","G","G","G","G","K",{"id":157,"t":"gekreuzt","r":3}],"0:22,-4":["G","G","G","G","K",{"id":171,"t":"tunnelk","r":5}],"0:21,-4":["G","G","G","K",{"id":183,"t":"tunnelg","r":2}],"0:19,-4":["G","G","G",{"id":184,"t":"hammer","r":5}],"0:15,-4":["G","G","G","G","G",{"id":185,"t":"lift","r":5}],"0:12,-4":["G","G","G","G","G","G","K",{"id":186,"t":"zweikl","r":5}],"0:9,-4":["G","G","G","G","K",{"id":187,"t":"gerade2","r":5}],"0:8,-4":["G","G","G","G",{"id":188,"t":"kurve","r":4}],"0:4,0":["G",{"id":189,"t":"zweikr","r":2}]},"levels":[],"rails":[{"a":1,"b":4},{"a":4,"b":35},{"a":35,"b":36},{"a":37,"b":38},{"a":40,"b":57},{"a":57,"b":78},{"a":100,"b":102},{"a":102,"b":103},{"a":103,"b":111},{"a":113,"b":130},{"a":130,"b":131},{"a":131,"b":149},{"a":149,"b":150},{"a":151,"b":152},{"a":2,"b":157},{"a":157,"b":171},{"a":183,"b":184},{"a":184,"b":185},{"a":185,"b":186},{"a":186,"b":187},{"a":188,"b":189},{"a":189,"e":0}],"nid":190}];</script>
 <script>// Oberfläche: Hauptmenü, 3D-Ansicht, Baukasten, Würfeln, Bauanleitung
@@ -971,10 +1006,10 @@ function frame(t) {
 }
 
 // ---------- Kugeln ----------
-let clock = 0, ride = false, home = null;
+let clock = 0, ride = false, home = null, wippe = {}; // wippe: Stellung der Weichen, bleibt von Lauf zu Lauf
 const LANE = ['Silber', 'Rot', 'Blau', 'Gold', 'Grün', 'Lila'];
 function run(quiet) {
-  stopBalls(); const runs = runAll(T).slice(0, 14); if (!runs.length) { if (!quiet) say('Es fehlt noch ein verbundener Startstein.'); return; }
+  stopBalls(); const runs = launch(T, { next: wippe, splash: () => Math.floor(Math.random() * 3) }); if (!runs.length) { if (!quiet) say('Es fehlt noch ein verbundener Startstein.'); return; }
   runs.forEach(r => { const n = r.lane % 6, m = mesh(ballGeo(), mat(BALLS[n], STEEL)); m.visible = false; if (probe) m.material.envMap = probeRT.texture; ballGroup.add(m); balls.push({ m, r, n, at: r.at, e: 0, v: 0 }); });
   clock = 0; if (ride) home = { ...cam }; $('go').classList.add('on'); $('go').lastElementChild.textContent = 'Stopp';
 }
@@ -984,7 +1019,8 @@ function sound() { if (au || !ton) return au; try { const c = new AudioContext()
 function tone(fr, len, vol, type = 'sine', wait = 0) { if (!ton || !au || view === 'menu') return; const { c } = au, o = c.createOscillator(), g = c.createGain(), t = c.currentTime + wait; o.type = type; o.frequency.value = fr; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g).connect(c.destination); o.start(t); o.stop(t + len); }
 function roll(v) { if (!au) return; const on = ton && view !== 'menu' && v > 3; au.g.gain.setTargetAtTime(on ? Math.min(0.5, v / 260) : 0, au.c.currentTime, 0.05); if (on) au.f.frequency.setTargetAtTime(260 + v * 9, au.c.currentTime, 0.05); }
 const part = (id, f) => { let x = null; root?.traverse(o => { if (o.userData.id === id) o.traverse(c => { if (c.userData[f]) x = c; }); }); return x; };
-function resetParts() { root?.traverse(o => { if (o.userData.shell) o.position.z = o.userData.z0; if (o.userData.burst) o.visible = true; }); }
+function resetParts() { root?.traverse(o => { if (o.userData.shell) o.position.z = o.userData.z0; if (o.userData.burst) o.visible = true; }); levers(); }
+function levers() { for (const id in wippe) { const l = part(+id, 'lever'); if (l) l.rotation.y = wippe[id] === 4 ? -0.3 : 0.3; } }
 function idle() { balls = []; roll(0); $('go').classList.remove('on'); $('go').lastElementChild.textContent = 'Kugel los'; again = performance.now() + 1800; if (home) { Object.assign(cam, home); home = null; } }
 function stopBalls() { idle(); ballGroup.clear(); resetParts(); paint(); }
 // Spielt die gerechnete Bewegung in Echtzeit ab
@@ -993,7 +1029,7 @@ function stepBalls(dt) {
   for (const b of balls) { const t = clock - b.at; if (t < 0) { live = true; continue; } if (b.done) continue; live = true; b.m.visible = true; const R = b.r.rec, n = R.length / 3 - 1, f = Math.min(n, t * PHYS.hz), i = Math.min(n - 1, Math.floor(f)), q = f - i; let j = i * 3, far = Math.hypot(R[j + 3] - R[j], R[j + 5] - R[j + 2]) > 2; const w = far ? (q > 0.5 ? 1 : 0) : q;
     b.m.position.set(R[j] + (R[j + 3] - R[j]) * w, R[j + 1] + (R[j + 4] - R[j + 1]) * w, R[j + 2] + (R[j + 5] - R[j + 2]) * w);
     b.v = far ? 0 : Math.hypot(R[j + 3] - R[j], R[j + 4] - R[j + 1], R[j + 5] - R[j + 2]) * PHYS.hz; vmax = Math.max(vmax, b.v);
-    while (b.e < b.r.ev.length && b.r.ev[b.e].t <= t) { const e = b.r.ev[b.e++]; tone(e.kick ? 900 : 1500, 0.07, 0.12, 'triangle'); if (e.swap) { b.n = (b.n + 2) % 6; b.m.material = mat(BALLS[b.n], STEEL); if (probe) b.m.material.envMap = probeRT.texture; } else if (e.burst) { const s = part(e.burst, 'burst'); if (s) s.visible = false; } else if (e.lift) { /* nur Ton */ } else if (e.kick) { const s = part(e.kick, 'shell'); if (s) s.position.z = 1.03; } else { const l = part(e.flip, 'lever'); if (l) l.rotation.y = e.out === 2 ? 0.3 : -0.3; } }
+    while (b.e < b.r.ev.length && b.r.ev[b.e].t <= t) { const e = b.r.ev[b.e++]; tone(e.kick ? 900 : 1500, 0.07, 0.12, 'triangle'); if (e.swap) { b.n = (b.n + 2) % 6; b.m.material = mat(BALLS[b.n], STEEL); if (probe) b.m.material.envMap = probeRT.texture; } else if (e.burst) { const s = part(e.burst, 'burst'); if (s) s.visible = false; } else if (e.lift) { /* nur Ton */ } else if (e.kick) { const s = part(e.kick, 'shell'); if (s) s.position.z = 1.03; } else { wippe[e.flip] = 6 - e.out; levers(); } }
     if (f >= n) { b.done = true; if (b.r.ok) { tone(1047, 0.5, 0.09); tone(1568, 0.7, 0.07, 'sine', 0.09); } } }
   roll(vmax); if (ride && view !== 'menu') { const b = balls.find(b => b.m.visible && !b.done); if (b) { const p = b.m.position, k = 1 - Math.exp(-dt * 5); cam.x += (p.x - cam.x) * k; cam.y += (p.y - cam.y) * k; cam.z += (p.z - cam.z) * k; cam.r += (34 - cam.r) * k; cam.ph += (1.0 - cam.ph) * k; } }
   paint(); if (!live) { if (view === 'menu') { idle(); return; } const race = balls.filter(b => b.r.at === 0 && b.r.ok), first = race.length > 1 && race.length === balls.filter(b => b.r.at === 0).length && race.reduce((a, b) => b.r.time < a.r.time ? b : a); const bad = balls.find(b => !b.r.ok); say(bad ? bad.r.msg : first ? `${LANE[first.r.lane % 6]} gewinnt in ${first.r.time.toFixed(1).replace('.', ',')} Sekunden!` : balls.length > 1 ? 'Alle Kugeln sind angekommen.' : balls[0].r.msg.includes('Vulkan') ? balls[0].r.msg : `Im Ziel nach ${balls[0].r.time.toFixed(1).replace('.', ',')} Sekunden!`); idle(); }
@@ -1099,7 +1135,7 @@ function refresh() {
   bad.filter(b => b.id && ix.tiles[b.id]).forEach(b => { const x = ix.tiles[b.id]; if (x.id !== sel) ring(x.q, x.r, x.top * UNIT + 0.12, '#ff1f3d', 0.14); });
   $('state').className = bad.length ? 'warn' : n ? 'good' : ''; $('state').innerHTML = !n ? '<strong>Leere Platte</strong><p>Beginne mit dem Startstein und setze ihn auf einige Höhensteine.</p>' : bad.length ? `<strong>${svg('warn')}${bad.length === 1 ? 'Eine Sache stimmt noch nicht' : bad.length + ' Sachen stimmen noch nicht'}</strong><ul>${bad.slice(0, 5).map(b => `<li>${b.id ? `<button data-find="${b.id}">${esc(b.msg)}</button>` : esc(b.msg)}</li>`).join('')}</ul>` : `<strong>${svg('ok')}${free && validate(T, stock).length ? 'Läuft. Zum Nachbauen fehlen euch Teile.' : 'Bahn läuft und lässt sich nachbauen.'}</strong>`;
   $('last').textContent = T.name; $('undo').disabled = !undo.length; $('redo').disabled = !redo.length; if (document.activeElement !== $('name')) $('name').value = T.name; $('plates').value = T.plates.join('x');
-  $('stage').dataset.p = T.plates.join(); light(extent(T)); mirror(); save(); paint();
+  $('stage').dataset.p = T.plates.join(); light(extent(T)); mirror(); wippe = {}; save(); paint();
 }
 
 // ---------- Bauanleitung ----------
@@ -1130,7 +1166,7 @@ function guide() {
   const hero = shot(T, null, 1500, 1000, YELLOW);
   const list = { ...u }; delete list.basis;
   pages.push(`<div class="cover${Object.keys(list).filter(k => list[k]).length > 15 ? ' low' : ''}"><img src="${hero}" alt="Die fertige Bahn"><h1>${esc(T.name)}</h1><p>${esc(who || 'Bauanleitung')} · ${N} Teile · ${steps.length} Schritte</p></div><h2>Diese Teile brauchst du</h2>${chips(list)}${u.basis ? `<p class="hint">Fänger, Freier Fall, Splash und Ziel sind Einsätze. Lege jeden in einen Basisstein (${u.basis} Stück).</p>` : ''}`);
-  const kinds = Object.keys(STOCK_NAMES).filter(k => u[k] && k !== 'basis' && k !== 'platte'), more = { gross: 'Der hohe Stein zum Stapeln.', klein: 'Halb so hoch wie der große.', saeule: 'So hoch wie sieben große Höhensteine.', kurz: 'Reicht zwei Felder weit.', mittel: 'Reicht drei Felder weit.', lang: 'Reicht vier Felder weit.', leiter: 'Kommt ganz ans Ende der Bahn.', ebene: 'Die große durchsichtige Platte. Sie liegt auf Türmen.' };
+  const kinds = Object.keys(STOCK_NAMES).filter(k => u[k] && k !== 'basis' && k !== 'platte'), more = { gross: 'Der hohe Stein zum Stapeln.', klein: 'Halb so hoch wie der große.', saeule: 'So hoch wie sieben große Höhensteine.', kurz: 'Reicht zwei Felder weit.', mittel: 'Reicht drei Felder weit.', lang: 'Reicht vier Felder weit.', leiter: 'Kommt ganz ans Ende der Bahn.', kugel: 'Aus jeder Startöffnung rollt eine. Den Rest legst du vorher in Kanone, Hammer oder Vulkan.', ebene: 'Die große durchsichtige Platte. Sie liegt auf Türmen.' };
   for (let j = 0; j < kinds.length; j += 20) pages.push(`<h2>So erkennst du die Teile${j ? ' (weiter)' : ''}</h2><p class="hint">Lege vor dem Bauen je ein echtes Teil neben sein Bild. Achte auf die Rinnen und Öffnungen.</p><div class="know">${kinds.slice(j, j + 20).map(k => `<div><span>${photos[k] ? icon(k, 90) : ''}${icon(k, 90, true)}</span><p><b>${STOCK_NAMES[k]}</b><br>${TILES[k] ? TILES[k].info : more[k]}</p></div>`).join('')}</div>`);
   const blocks = steps.map((st, n) => {
     if (st.level) sub.levels.push(T.levels[st.level - 1]); st.cells.forEach(k => { sub.cells[k] = T.cells[k]; });
@@ -1141,7 +1177,8 @@ function guide() {
     return `<section class="step"><h2><i>${n + 1}</i>${st.level ? `Ebene ${st.level} auflegen` : st.L ? `Oben auf Ebene ${st.L}` : 'Auf der Grundplatte'}</h2><div class="pics"><img src="${img}" alt="Schritt ${n + 1}">${plan}</div>${chips(partsOf(T, st))}<ul>${text.join('')}</ul></section>`;
   });
   for (let i = 0; i < blocks.length; i += 2) pages.push((i ? '' : `<p class="hint">Der Plan zeigt die Bahn von oben, ${T.plates[0] * T.plates[1] > 1 ? `die Platten liegen ${T.plates[0]} breit und ${T.plates[1]} tief` : 'auf einer Platte'}. Weiße Zahl: große Höhensteine. Dunkle Zahl: kleine Höhensteine. Das Bild vor dem Feldnamen zeigt den Stein von oben, so gedreht wie auf der Bahn.</p>`) + blocks.slice(i, i + 2).join(''));
-  const tips = [u.kanone && 'Magnetkanone: Lege zwei Kugeln an den Magneten, bevor es losgeht.', u.hammer && 'Hammer: Spanne ihn und lege eine Kugel auf.', u.vulkan && 'Vulkan: Lege drei Kugeln hinein.', u.swap && 'Color Swap: Lege eine bunte Kugel hinein.', u.spirale && 'Spirale: Stecke vier grüne Teile zusammen und prüfe, ob der Eingang zur Schiene zeigt.', u.lift && 'Lift: Du hebst die Kugel mit dem Hebel nach oben.', u.looping && 'Looping: Klappt er nicht, sitzt meist die Schiene davor nicht fest.',  (u.weiche || u.tunnelw) && 'Weiche: Stelle die Wippe auf eine Seite. Jede Kugel stellt sie für die nächste um.', (u.fall || u.wirbel || u.wirbel3) && 'Lass einmal eine Kugel fallen und prüfe, ob sie genau in den Fänger trifft.', 'Drücke alle Steine und Schienen fest an. Bleibt eine Kugel hängen, sitzt meist eine Schiene schief.'].filter(Boolean);
+  const own = u.kugel - Object.keys(LOAD).reduce((n, k) => n + LOAD[k] * u[k], 0);
+  const tips = [own > 0 && (own === 1 ? 'Start: Lege eine Kugel in die Öffnung, an der es weitergeht.' : `Start: Lege in jede Öffnung, an der es weitergeht, eine Kugel. Zusammen ${own}.`), u.kanone && 'Magnetkanone: Lege zwei Kugeln an den Magneten. Sie schießt nur einmal, also vor jedem Start neu laden.', u.hammer && 'Hammer: Spanne ihn und lege eine Kugel auf, vor jedem Start neu.', u.vulkan && 'Vulkan: Lege drei Kugeln hinein, vor jedem Start neu.', u.swap && 'Color Swap: Lege eine bunte Kugel hinein.', u.spirale && 'Spirale: Stecke vier grüne Teile zusammen und prüfe, ob der Eingang zur Schiene zeigt.', u.lift && 'Lift: Du hebst die Kugel mit dem Hebel nach oben.', u.looping && 'Looping: Klappt er nicht, sitzt meist die Schiene davor nicht fest.',  (u.weiche || u.tunnelw) && 'Weiche: Stelle die Wippe auf eine Seite. Jede Kugel stellt sie für die nächste um.', (u.fall || u.wirbel || u.wirbel3) && 'Lass einmal eine Kugel fallen und prüfe, ob sie genau in den Fänger trifft.', 'Drücke alle Steine und Schienen fest an. Bleibt eine Kugel hängen, sitzt meist eine Schiene schief.'].filter(Boolean);
   const layersOf = Array.from({ length: T.levels.length + 1 }, (_, L) => `<figure>${planSVG(T, L, { all: true })}<figcaption>${L ? 'Ebene ' + L : 'Grundplatte'}</figcaption></figure>`).join('');
   pages.push(`<h2>Alles auf einen Blick</h2><div class="over n${T.levels.length}">${layersOf}</div><h2>Vor dem ersten Start</h2><ul class="tips">${tips.map(t => `<li>${t}</li>`).join('')}</ul>`);
   return pages.map((p, i) => `<article class="page">${p}${foot(i + 1)}</article>`).join('');
@@ -1246,11 +1283,11 @@ function makeThumbs() {
   const stone = (h, col) => mesh(hexGeo(3.24, h, 0.07), mat(col, { rough: 0.5 })), rail = n => railMesh({ base: [0] }, { a: { q: 0, r: 0, L: 0 }, d: 1.35, n: n || 2, leiter: !n, za: n ? 3 : 2, zb: 0 }, {});
   for (const k of Object.keys(STOCK_NAMES)) {
     const g = new THREE.Group();
-    if (TILES[k]) g.add(tileMesh(k, { n: 60 })); else if (k === 'basis') g.add(tileMesh('ziel', { n: 60 })); else if (k === 'gross') g.add(stone(1, '#74797d')); else if (k === 'klein') g.add(stone(0.5, '#2d3033')); else if (k === 'saeule') for (let j = 0; j < 7; j++) { const m = stone(0.985, '#aab0b3'); m.position.y = j; g.add(m); }
+    if (TILES[k]) g.add(tileMesh(k, { n: 60 })); else if (k === 'basis') g.add(tileMesh('ziel', { n: 60 })); else if (k === 'gross') g.add(stone(1, '#74797d')); else if (k === 'klein') g.add(stone(0.5, '#2d3033')); else if (k === 'kugel') g.add(mesh(ballGeo(), mat(BALLS[0], STEEL))); else if (k === 'saeule') for (let j = 0; j < 7; j++) { const m = stone(0.985, '#aab0b3'); m.position.y = j; g.add(m); }
     else if (k === 'ebene') g.add(...hexDisk({ q: 0, r: 0 }, 2).map(p => { const [x, z] = world(p.q, p.r); return mesh(hexGeo(3.3, 0.46, 0.06), mat('#cfe0e6', { op: 0.55, rough: 0.08 }), x, 0, z, false); }));
     else if (k === 'platte') g.add(model({ ...emptyTrack(), plates: [1, 1] }, { bare: true })); else g.add(rail({ kurz: 2, mittel: 3, lang: 4 }[k]));
     g.rotation.y = TILES[k] && !['kurz', 'mittel', 'lang'].includes(k) ? -0.35 : 0; g.updateMatrixWorld(true); bx.setFromObject(g); bx.getCenter(v); const R = bx.getSize(new THREE.Vector3()).length() / 2;
-    P.position.set(v.x + R * 0.9, v.y + R * 4.1, v.z + R * 3.9); P.near = R; P.far = R * 12; P.lookAt(v); P.zoom = k === 'saeule' ? 1.25 : 1.62; P.updateProjectionMatrix(); thumbs[k] = snap(g, P);
+    P.position.set(v.x + R * 0.9, v.y + R * 4.1, v.z + R * 3.9); P.near = R; P.far = R * 12; P.lookAt(v); P.zoom = k === 'saeule' ? 1.25 : k === 'kugel' ? 1.1 : 1.62; P.updateProjectionMatrix(); thumbs[k] = snap(g, P);
     if (TILES[k]) { g.rotation.y = 0; O.position.set(0, 40, 0); O.up.set(0, 0, -1); O.lookAt(0, 0, 0); tops[k] = snap(g, O); }
   }
   r.dispose(); r.forceContextLoss();

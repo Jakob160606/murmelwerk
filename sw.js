@@ -1,6 +1,6 @@
 // Service Worker: die App läuft nach dem ersten Aufruf auch ohne Internet.
 // CACHE wird beim Bauen (bau.py) auf den Stand der index.html gesetzt.
-const CACHE = 'murmelwerk-688737e693';
+const CACHE = 'murmelwerk-efa2043b1c';
 const DATEIEN = [
   './',
   './index.html',
